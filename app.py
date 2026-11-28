@@ -114,7 +114,7 @@ st.info(
 # LOAD DATA
 @st.cache_data
 def load_data():
-    p = Path(__file__).parent / "festival_tourism_synthetic.csv"
+p = Path(__file__).parent / "festival_tourism_synthetic.csv"
 
     d = pd.read_csv(
         p,
