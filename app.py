@@ -11,7 +11,7 @@ st.info("Dataset notice: This portfolio project uses synthetic, simulated data f
 
 @st.cache_data
 def load_data():
-    p = Path(__file__).parent / "data" / "festival_tourism_synthetic.csv"
+    p = Path(__file__).parent / "festival_tourism_synthetic.csv"
     d = pd.read_csv(p, parse_dates=["Date","Festival_Start_Date","Festival_End_Date"])
     d["Total_Revenue"] = d["Hotel_Revenue"] + d["Restaurant_Revenue"] + d["Local_Business_Revenue"] + d["Transport_Revenue"]
     d["Period"] = d["Days_From_Festival"].apply(lambda x: "Before" if -14 <= x <= -1 else ("During" if x >= 0 and x <= 14 else ("After" if 15 <= x <= 28 else "Baseline")))
